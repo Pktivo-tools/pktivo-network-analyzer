@@ -1,4 +1,5 @@
 import type { Packet } from "./types";
+import { compileSafeRegex, safeTest, UnsafePatternError } from "./safe-regex";
 
 export interface SearchHit {
   no: number;
@@ -29,11 +30,12 @@ export function searchPackets(
   if (opts.regex) {
     let re: RegExp;
     try {
-      re = new RegExp(trimmed, "i");
-    } catch {
+      re = compileSafeRegex(trimmed);
+    } catch (e) {
+      if (e instanceof UnsafePatternError) return { hits: [], matched: new Set(), truncated: false, error: e.message };
       return { hits: [], matched: new Set(), truncated: false, error: "That pattern is not a valid regular expression." };
     }
-    matcher = (s) => re.test(s);
+    matcher = (s) => safeTest(re, s);
   } else {
     const lower = trimmed.toLowerCase();
     matcher = (s) => s.toLowerCase().includes(lower);

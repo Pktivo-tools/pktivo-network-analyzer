@@ -1,3 +1,4 @@
+import { compileSafeRegex, safeTest, UnsafePatternError } from "./safe-regex";
 import type { Packet, FieldValue } from "./types";
 import {
   CONTAINS_BY_DEFAULT,
@@ -145,8 +146,9 @@ function makeLiteral(raw: string, isString: boolean, op: Op): Literal {
   let regex: RegExp | null = null;
   if (op === "matches") {
     try {
-      regex = new RegExp(raw, "i");
-    } catch {
+      regex = compileSafeRegex(raw);
+    } catch (e) {
+      if (e instanceof UnsafePatternError) throw new FilterError(e.message, 0);
       throw new FilterError(`Invalid regular expression "${raw}"`, 0);
     }
   }
@@ -247,7 +249,7 @@ function cmpOne(v: FieldValue, op: Op, lit: Literal): boolean {
     case "contains":
       return String(v).toLowerCase().includes(lit.lower);
     case "matches":
-      return lit.regex ? lit.regex.test(String(v)) : false;
+      return lit.regex ? safeTest(lit.regex, String(v)) : false;
     default: {
       const n = typeof v === "number" ? v : Number(v);
       const l = lit.num ?? Number(lit.raw);
