@@ -11,7 +11,7 @@ import type { Quiz } from '@/lib/learn/curriculum';
 
 export const Route = createFileRoute('/learn_/test')({
   staticData: { sitemap: true },
-  head: () => ({ meta: [{ title: 'Networking test — Pktivo Learn' }, { name: 'description', content: 'Test yourself with questions from the Pktivo networking reading course, from beginner to CCNA level.' }, { property: 'og:title', content: 'Networking test — Pktivo Learn' }, { property: 'og:description', content: 'Check your networking knowledge with questions from every Pktivo course level, beginner to CCNA, with explanations.' }, { property: 'og:type', content: 'website' }, { property: 'og:url', content: 'https://pktivo.com/learn/test' }, { name: 'twitter:card', content: 'summary' }] }),
+  head: () => ({ meta: [{ title: 'Free CCNA practice test with explanations — Pktivo' }, { name: 'description', content: 'Free CCNA-style networking practice test: up to 20 random questions from beginner to CCNA level, with an explanation after every answer. No sign-up.' }, { property: 'og:title', content: 'Free CCNA practice test — Pktivo' }, { property: 'og:description', content: 'Practice CCNA networking topics with random questions, instant explanations and a list of lessons to reread. Free, no sign-up.' }, { property: 'og:type', content: 'website' }, { property: 'og:url', content: 'https://pktivo.com/learn/test' }, { name: 'twitter:card', content: 'summary' }] }),
   component: TestPage,
 });
 
@@ -33,8 +33,8 @@ function TestPage() {
     <main className="mx-auto max-w-2xl px-4 py-10 sm:px-8">
       <div className="flex items-center gap-2 text-sm text-primary"><ClipboardCheck className="size-4" />Learn · Test</div>
       {scope === null && <>
-        <h1 className="mt-3 text-3xl font-semibold">Test what you read</h1>
-        <p className="mt-3 text-muted-foreground">Up to 20 random questions from the reading course. You get the explanation after each answer, and a list of topics to reread at the end.</p>
+        <h1 className="mt-3 text-3xl font-semibold">Free CCNA practice test</h1>
+        <p className="mt-3 text-muted-foreground">Up to 20 random networking questions from the free Pktivo course, from beginner basics to CCNA level. No sign-up. You get the explanation after each answer, and a list of topics to reread at the end.</p>
         <div className="mt-6 grid gap-2 sm:grid-cols-2">{curriculum.map(l => <button key={l.id} onClick={() => start(l.name)} className="rounded-lg border p-4 text-left hover:border-primary hover:bg-accent"><span className="block font-medium">{l.name}</span><span className="text-xs text-muted-foreground">{bank.filter(q => q.level === l.name).length} questions in the pool</span></button>)}</div>
         <Button className="mt-3 w-full" onClick={() => start('all')}>Full test — all levels</Button>
       </>}
