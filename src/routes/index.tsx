@@ -11,10 +11,10 @@ import { ThemePicker } from '@/components/theme-picker';
 export const Route = createFileRoute('/')({
   staticData: { sitemap: true },
   head: () => ({ meta: [
-    { title: 'Pktivo — Private network analysis tools and free CCNA learning' },
-    { name: 'description', content: 'Open Wireshark captures and Nmap scans privately in your browser, and learn networking from zero to CCNA with free courses, a subnetting trainer and practice tests.' },
-    { property: 'og:title', content: 'Pktivo — Network tools and learning, private in your browser' },
-    { property: 'og:description', content: 'Packet analyzer, Nmap Scan Map and a free CCNA learning path. Nothing you open is uploaded.' },
+    { title: 'Pktivo — Private PCAP viewer, Nmap tools and free CCNA learning' },
+    { name: 'description', content: 'A private in-browser PCAP viewer and PCAP analyzer for Wireshark files, plus an Nmap scan map and free courses from zero to CCNA. Nothing you open is uploaded.' },
+    { property: 'og:title', content: 'Pktivo — PCAP viewer, Nmap Scan Map and learning, private in your browser' },
+    { property: 'og:description', content: 'Open PCAP captures and Nmap scans in a private browser-based analyzer, and learn networking from zero to CCNA. No account, no uploads.' },
     { property: 'og:type', content: 'website' }, { property: 'og:url', content: 'https://pktivo.com/' }, { name: 'twitter:card', content: 'summary_large_image' },
   ] }),
   component: HomePage,
@@ -22,7 +22,7 @@ export const Route = createFileRoute('/')({
 
 type Item = { to: '/packet-analyzer' | '/scan-map' | '/learn' | '/learn/subnetting' | '/learn/test' | '/glossary' | '/how-to-read-wireshark-capture'; icon: ComponentType<{ className?: string }>; title: string; text: string; tag: string };
 const tools: Item[] = [
-  { to: '/packet-analyzer', icon: Layers, title: 'Packet analyzer', text: 'Open a Wireshark .pcap or .pcapng file. See every packet explained, flagged warnings, conversations, streams and statistics.', tag: 'Wireshark files' },
+  { to: '/packet-analyzer', icon: Layers, title: 'Packet analyzer', text: 'A PCAP viewer and analyzer for Wireshark .pcap and .pcapng files. See every packet explained, flagged warnings, conversations, streams and statistics.', tag: 'Wireshark files' },
   { to: '/scan-map', icon: Radar, title: 'Scan Map', text: 'Open Nmap XML results as a network map with open ports and services. Compare scans and learn what each scan type does.', tag: 'Nmap files' },
   { to: '/packet-analyzer', icon: GitCompare, title: 'Compare captures', text: 'Put two captures side by side to see what changed — inside the packet analyzer under "Compare captures".', tag: 'Two files' },
 ];
@@ -54,7 +54,7 @@ function HomePage() {
       <section className="px-4 pb-14 pt-16 sm:px-8 sm:pt-24"><div className="mx-auto max-w-6xl">
         <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-1.5 text-sm font-medium sm:text-base"><ShieldCheck className="size-4 shrink-0 text-primary sm:size-5" />Everything runs in your browser</span>
         <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">See what your network is really doing<span className="text-primary">.</span></h1>
-        <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">Pktivo turns Wireshark captures and Nmap scans into plain-language pictures — and teaches you networking from the very first packet to CCNA. Free, private, no account.</p>
+        <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">Pktivo is a private PCAP viewer and analyzer: drop in a Wireshark capture or an Nmap scan and get plain-language answers — plus networking lessons from the very first packet to CCNA. Free, no account.</p>
         <div className="mt-8 flex flex-wrap gap-3"><Button asChild size="lg"><Link to="/packet-analyzer"><Layers />Open a capture</Link></Button><Button asChild size="lg" variant="outline"><Link to="/learn"><GraduationCap />Start learning</Link></Button></div>
       </div></section>
 
@@ -69,7 +69,7 @@ function HomePage() {
       </div></section>
 
       <section className="border-t px-4 py-14 sm:px-8"><div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
-        {[[Waypoints, '1. Record', 'Capture traffic with Wireshark or scan with Nmap on your own computer, and save the file.'], [Sparkles, '2. Open in Pktivo', 'Drop the file in. Pktivo explains what happened and flags what deserves a second look.'], [Lock, '3. Close the tab', 'Your file disappears completely. No uploads, no storage, nobody else sees it.']].map(([I, t, d]) => { const Icon = I as ComponentType<{ className?: string }>; return <div key={t as string}><Icon className="size-6 text-primary" /><h3 className="mt-3 font-semibold">{t as string}</h3><p className="mt-1 text-sm leading-6 text-muted-foreground">{d as string}</p></div>; })}
+        {[[Waypoints, '1. Record', 'Capture traffic with Wireshark or scan with Nmap on your own computer, and save the file.'], [Sparkles, '2. Open in Pktivo', 'Drop the file in. Pktivo\'s PCAP analyzer and scan map explain what happened and flag what deserves a second look.'], [Lock, '3. Close the tab', 'Your file disappears completely. No uploads, no storage, nobody else sees it.']].map(([I, t, d]) => { const Icon = I as ComponentType<{ className?: string }>; return <div key={t as string}><Icon className="size-6 text-primary" /><h3 className="mt-3 font-semibold">{t as string}</h3><p className="mt-1 text-sm leading-6 text-muted-foreground">{d as string}</p></div>; })}
       </div></section>
     </main>
     <footer className="border-t px-4 py-8 sm:px-8"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
