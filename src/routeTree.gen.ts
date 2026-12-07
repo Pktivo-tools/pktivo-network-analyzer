@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as GlossaryRouteImport } from './routes/glossary'
 import { Route as HowToReadWiresharkCaptureRouteImport } from './routes/how-to-read-wireshark-capture'
 import { Route as HowToRunNmapScanRouteImport } from './routes/how-to-run-nmap-scan'
+import { Route as HttpInspectorRouteImport } from './routes/http-inspector'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as PacketAnalyzerRouteImport } from './routes/packet-analyzer'
 import { Route as PcapFileAnalyzerOnlineRouteImport } from './routes/pcap-file-analyzer-online'
@@ -41,6 +42,11 @@ const HowToReadWiresharkCaptureRoute =
 const HowToRunNmapScanRoute = HowToRunNmapScanRouteImport.update({
   id: '/how-to-run-nmap-scan',
   path: '/how-to-run-nmap-scan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HttpInspectorRoute = HttpInspectorRouteImport.update({
+  id: '/http-inspector',
+  path: '/http-inspector',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearnRoute = LearnRouteImport.update({
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/glossary': typeof GlossaryRoute
   '/how-to-read-wireshark-capture': typeof HowToReadWiresharkCaptureRoute
   '/how-to-run-nmap-scan': typeof HowToRunNmapScanRoute
+  '/http-inspector': typeof HttpInspectorRoute
   '/learn': typeof LearnRoute
   '/packet-analyzer': typeof PacketAnalyzerRoute
   '/pcap-file-analyzer-online': typeof PcapFileAnalyzerOnlineRoute
@@ -103,6 +110,7 @@ export interface FileRoutesByTo {
   '/glossary': typeof GlossaryRoute
   '/how-to-read-wireshark-capture': typeof HowToReadWiresharkCaptureRoute
   '/how-to-run-nmap-scan': typeof HowToRunNmapScanRoute
+  '/http-inspector': typeof HttpInspectorRoute
   '/learn': typeof LearnRoute
   '/packet-analyzer': typeof PacketAnalyzerRoute
   '/pcap-file-analyzer-online': typeof PcapFileAnalyzerOnlineRoute
@@ -118,6 +126,7 @@ export interface FileRoutesById {
   '/glossary': typeof GlossaryRoute
   '/how-to-read-wireshark-capture': typeof HowToReadWiresharkCaptureRoute
   '/how-to-run-nmap-scan': typeof HowToRunNmapScanRoute
+  '/http-inspector': typeof HttpInspectorRoute
   '/learn': typeof LearnRoute
   '/packet-analyzer': typeof PacketAnalyzerRoute
   '/pcap-file-analyzer-online': typeof PcapFileAnalyzerOnlineRoute
@@ -134,6 +143,7 @@ export interface FileRouteTypes {
     | '/glossary'
     | '/how-to-read-wireshark-capture'
     | '/how-to-run-nmap-scan'
+    | '/http-inspector'
     | '/learn'
     | '/packet-analyzer'
     | '/pcap-file-analyzer-online'
@@ -148,6 +158,7 @@ export interface FileRouteTypes {
     | '/glossary'
     | '/how-to-read-wireshark-capture'
     | '/how-to-run-nmap-scan'
+    | '/http-inspector'
     | '/learn'
     | '/packet-analyzer'
     | '/pcap-file-analyzer-online'
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/glossary'
     | '/how-to-read-wireshark-capture'
     | '/how-to-run-nmap-scan'
+    | '/http-inspector'
     | '/learn'
     | '/packet-analyzer'
     | '/pcap-file-analyzer-online'
@@ -177,6 +189,7 @@ export interface RootRouteChildren {
   GlossaryRoute: typeof GlossaryRoute
   HowToReadWiresharkCaptureRoute: typeof HowToReadWiresharkCaptureRoute
   HowToRunNmapScanRoute: typeof HowToRunNmapScanRoute
+  HttpInspectorRoute: typeof HttpInspectorRoute
   LearnRoute: typeof LearnRoute
   PacketAnalyzerRoute: typeof PacketAnalyzerRoute
   PcapFileAnalyzerOnlineRoute: typeof PcapFileAnalyzerOnlineRoute
@@ -215,6 +228,13 @@ declare module '@tanstack/react-router' {
       path: '/how-to-run-nmap-scan'
       fullPath: '/how-to-run-nmap-scan'
       preLoaderRoute: typeof HowToRunNmapScanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/http-inspector': {
+      id: '/http-inspector'
+      path: '/http-inspector'
+      fullPath: '/http-inspector'
+      preLoaderRoute: typeof HttpInspectorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn': {
@@ -281,6 +301,7 @@ const rootRouteChildren: RootRouteChildren = {
   GlossaryRoute: GlossaryRoute,
   HowToReadWiresharkCaptureRoute: HowToReadWiresharkCaptureRoute,
   HowToRunNmapScanRoute: HowToRunNmapScanRoute,
+  HttpInspectorRoute: HttpInspectorRoute,
   LearnRoute: LearnRoute,
   PacketAnalyzerRoute: PacketAnalyzerRoute,
   PcapFileAnalyzerOnlineRoute: PcapFileAnalyzerOnlineRoute,

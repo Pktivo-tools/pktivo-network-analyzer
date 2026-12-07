@@ -42,3 +42,4 @@ use the editor.
 - Keep subnet calculations, scenario banks and exam grading in browser-safe learning modules; save only validated reading completion IDs, while practice and exam attempts remain in visit memory.
 - Compute comparison summaries from independent full captures and label observed timing pairs explicitly; comparison files stay in component memory and are cleared on pagehide.
 - Keep Nmap XML parsing, scan diffing and Nmap reference data in browser-safe `src/lib/scan` modules; scan files stay in tab memory and clear on pagehide like captures.
+- Keep HTTP export parsing and observations in browser-safe `src/lib/http-inspector` modules; reject external XML definitions, render saved messages only as text, and invalidate pending reads on pagehide or unmount so private exports never persist or trigger network requests.

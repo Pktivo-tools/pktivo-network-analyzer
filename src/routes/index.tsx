@@ -1,6 +1,6 @@
 import { ThirdPartyNotice } from '@/components/third-party-notice';
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowRight, BookOpen, ClipboardCheck, FileSearch, GitCompare, GraduationCap, Layers, Lock, Network, Radar, ShieldCheck, Sparkles, Waypoints } from 'lucide-react';
+import { ArrowRight, BookOpen, ClipboardCheck, FileSearch, GitCompare, Globe, GraduationCap, Layers, Lock, Network, Radar, ShieldCheck, Sparkles, Waypoints } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { Button } from '@/components/ui/button';
 import { PktivoLogo } from '@/components/pktivo-logo';
@@ -20,10 +20,11 @@ export const Route = createFileRoute('/')({
   component: HomePage,
 });
 
-type Item = { to: '/packet-analyzer' | '/scan-map' | '/learn' | '/learn/subnetting' | '/learn/test' | '/glossary' | '/how-to-read-wireshark-capture'; icon: ComponentType<{ className?: string }>; title: string; text: string; tag: string };
+type Item = { to: '/packet-analyzer' | '/scan-map' | '/http-inspector' | '/learn' | '/learn/subnetting' | '/learn/test' | '/glossary' | '/how-to-read-wireshark-capture'; icon: ComponentType<{ className?: string }>; title: string; text: string; tag: string };
 const tools: Item[] = [
   { to: '/packet-analyzer', icon: Layers, title: 'Packet analyzer', text: 'A PCAP viewer and analyzer for Wireshark .pcap and .pcapng files. See every packet explained, flagged warnings, conversations, streams and statistics.', tag: 'Wireshark files' },
   { to: '/scan-map', icon: Radar, title: 'Scan Map', text: 'Open Nmap XML results as a network map with open ports and services. Compare scans and learn what each scan type does.', tag: 'Nmap files' },
+  { to: '/http-inspector', icon: Globe, title: 'HTTP Inspector', text: 'Read Burp Suite XML exports: inspect requests, responses, headers and parameters with guided explanations or an expert view.', tag: 'Burp Suite files' },
   { to: '/packet-analyzer', icon: GitCompare, title: 'Compare captures', text: 'Put two captures side by side to see what changed — inside the packet analyzer under "Compare captures".', tag: 'Two files' },
 ];
 const learning: Item[] = [
@@ -60,7 +61,7 @@ function HomePage() {
 
       <section className="border-t px-4 py-14 sm:px-8"><div className="mx-auto max-w-6xl">
         <h2 className="text-2xl font-semibold">Tools</h2><p className="mt-1 text-muted-foreground">Open a file you saved. Nothing gets uploaded.</p>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">{tools.map(t => <Card key={t.title} item={t} big />)}</div>
+        <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{tools.map(t => <Card key={t.title} item={t} big />)}</div>
       </div></section>
 
       <section className="border-t bg-muted/30 px-4 py-14 sm:px-8"><div className="mx-auto max-w-6xl">
@@ -73,7 +74,7 @@ function HomePage() {
       </div></section>
     </main>
     <footer className="border-t px-4 py-8 sm:px-8"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
-      <div><PktivoPronunciation className="text-xs" /><p className="mt-1">Built by AI — double-check important results. <Link to="/privacy" className="underline">Privacy</Link></p><ThirdPartyNotice tools={['wireshark','nmap']} className="mt-1 max-w-xl" /></div>
+      <div><PktivoPronunciation className="text-xs" /><p className="mt-1">Built by AI — double-check important results. <Link to="/privacy" className="underline">Privacy</Link></p><ThirdPartyNotice tools={['wireshark','nmap']} className="mt-1 max-w-xl" /><p className="mt-2 max-w-xl">Burp Suite is a separate PortSwigger product, not part of Pktivo. Pktivo is not affiliated with or endorsed by PortSwigger.</p></div>
       <GitHubLink label="Pktivo on GitHub" />
     </div></footer>
   </div>;
