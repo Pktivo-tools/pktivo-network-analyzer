@@ -10,7 +10,7 @@ import { ThemeGrid, useTheme } from '@/components/theme-picker';
 import { ThirdPartyNotice } from '@/components/third-party-notice';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Activity, BookOpen, Download, Lightbulb, ListChecks, Search, Wand2, ChevronRight, CircleHelp, Menu, Copy, FileUp, GitCompare, Network, Radar, ScrollText, ShieldCheck, TerminalSquare, X } from 'lucide-react';
+import { Webhook, Activity, BookOpen, Download, Lightbulb, ListChecks, Search, Wand2, ChevronRight, CircleHelp, Menu, Copy, FileUp, GitCompare, Network, Radar, ScrollText, ShieldCheck, TerminalSquare, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -48,6 +48,7 @@ function ScanMenu({ onModal }: { onModal: (m: 'nmap' | 'help') => void }) {
     <DropdownMenuContent align="start" className="max-h-[calc(100dvh-6rem)] w-72 overflow-y-auto p-2" aria-label="Pktivo menu">
       <DropdownMenuLabel className="px-2 text-[11px] font-medium text-muted-foreground">Pktivo</DropdownMenuLabel>
       <DropdownMenuItem asChild className="gap-2"><Link to="/packet-analyzer" onClick={close}><Activity className="size-4" />Packet viewer (Wireshark files)</Link></DropdownMenuItem>
+      <DropdownMenuItem asChild className="gap-2"><Link to="/http-inspector" onClick={close}><Webhook className="size-4" />HTTP Inspector (Burp Suite files)</Link></DropdownMenuItem>
       <DropdownMenuItem className="gap-2" onSelect={() => { close(); onModal('nmap'); }}><Radar className="size-4" />Capture with Nmap</DropdownMenuItem>
       <DropdownMenuItem asChild className="gap-2"><Link to="/learn" onClick={close}><BookOpen className="size-4" />Learn networking and subnetting</Link></DropdownMenuItem>
       <DropdownMenuItem asChild className="gap-2"><Link to="/how-to-run-nmap-scan" onClick={close}><BookOpen className="size-4" />Beginner capture guide</Link></DropdownMenuItem>

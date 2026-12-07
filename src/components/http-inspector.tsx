@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from '@tanstack/react-router';
-import { ArrowRight, BarChart3, Binary, BookOpen, GitCompare, Library, Route, Code, Copy, Download, FileUp, Globe, List, Menu, Search, ShieldCheck, TriangleAlert, X } from 'lucide-react';
+import { Activity, ChevronRight, CircleHelp, Radar, Webhook, ArrowRight, BarChart3, Binary, BookOpen, GitCompare, Library, Route, Code, Copy, Download, FileUp, Globe, List, Menu, Search, ShieldCheck, TriangleAlert, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { ThemePicker } from '@/components/theme-picker';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { ThemeGrid, useTheme } from '@/components/theme-picker';
+import { resolveTheme } from '@/lib/netlens/themes';
+import { GitHubLink } from '@/components/github-link';
 import { PktivoLogo } from '@/components/pktivo-logo';
 import { bindTabLifetime } from '@/lib/netlens/tab-lifetime';
 import { filterHttpEntries, httpCsv, MAX_EXPORT_BYTES, observations, parseBurpXml, type HttpEntry, type HttpMessage } from '@/lib/http-inspector/reader';
@@ -66,6 +68,29 @@ function Guide() {
   ].map(([term, meaning]) => <div key={term} className="py-3"><dt className="font-medium">{term}</dt><dd className="mt-1 leading-6 text-muted-foreground">{meaning}</dd></div>)}</dl></section></div>;
 }
 
+const TAB_LABELS: Record<string, string> = { traffic: 'Traffic', endpoints: 'Endpoints', stats: 'Statistics', hosts: 'Hosts', hints: 'Review hints', compare: 'Compare', decoder: 'Decoder', reference: 'Reference', guide: 'Export guide' };
+
+function HttpMenu({ onGuide }: { onGuide: () => void }) {
+  const [open, setOpen] = useState(false);
+  const { theme, select } = useTheme();
+  const close = () => setOpen(false);
+  return <DropdownMenu open={open} onOpenChange={setOpen}>
+    <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="size-8 shrink-0" aria-label="Menu" title="Menu: tools, learning, themes"><Menu className="size-4" /></Button></DropdownMenuTrigger>
+    <DropdownMenuContent align="start" className="max-h-[calc(100dvh-6rem)] w-72 overflow-y-auto p-2" aria-label="Pktivo menu">
+      <DropdownMenuLabel className="px-2 text-[11px] font-medium text-muted-foreground">Pktivo</DropdownMenuLabel>
+      <DropdownMenuItem asChild className="gap-2"><Link to="/packet-analyzer" onClick={close}><Activity className="size-4" />Packet viewer (Wireshark files)</Link></DropdownMenuItem>
+      <DropdownMenuItem asChild className="gap-2"><Link to="/scan-map" onClick={close}><Radar className="size-4" />Scan Map (Nmap files)</Link></DropdownMenuItem>
+      <DropdownMenuItem className="gap-2" onSelect={() => { close(); onGuide(); }}><Webhook className="size-4" />Export from Burp Suite</DropdownMenuItem>
+      <DropdownMenuItem asChild className="gap-2"><Link to="/learn" onClick={close}><BookOpen className="size-4" />Learn networking and subnetting</Link></DropdownMenuItem>
+      <DropdownMenuItem asChild className="gap-2"><Link to="/glossary" onClick={close}><BookOpen className="size-4" />Networking glossary</Link></DropdownMenuItem>
+      <DropdownMenuItem asChild className="gap-2"><Link to="/privacy" onClick={close}><CircleHelp className="size-4" />Privacy</Link></DropdownMenuItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuLabel className="px-2 text-[11px] font-medium text-muted-foreground">Appearance · {resolveTheme(theme).name}</DropdownMenuLabel>
+      <div className="px-1 pb-1"><ThemeGrid theme={theme} className="grid-cols-3 sm:grid-cols-2" onSelect={(id) => { select(id); close(); }} /></div>
+    </DropdownMenuContent>
+  </DropdownMenu>;
+}
+
 export function HttpInspector() {
   const [entries, setEntries] = useState<HttpEntry[]>([]);
   const [name, setName] = useState('');
@@ -104,19 +129,22 @@ export function HttpInspector() {
     const link = document.createElement('a'); link.href = url; link.download = 'pktivo-http-metadata.csv'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   return <div className="min-h-screen bg-background text-foreground">
-    <header className="border-b px-4 py-3 sm:px-6"><div className="mx-auto flex max-w-7xl items-center gap-2"><Link to="/" aria-label="Pktivo home" className="flex items-center gap-2 font-semibold"><span className="size-6"><PktivoLogo /></span>pktivo<span className="text-primary">.</span></Link>
-      <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label="Menu"><Menu /></Button></DropdownMenuTrigger><DropdownMenuContent align="start"><DropdownMenuItem asChild><Link to="/packet-analyzer">Packet viewer</Link></DropdownMenuItem><DropdownMenuItem asChild><Link to="/scan-map">Scan Map</Link></DropdownMenuItem><DropdownMenuItem asChild><Link to="/learn">Learn networking and subnetting</Link></DropdownMenuItem><DropdownMenuItem onSelect={() => setTab('guide')}>Burp Suite export guide</DropdownMenuItem><DropdownMenuItem asChild><Link to="/privacy">Privacy</Link></DropdownMenuItem></DropdownMenuContent></DropdownMenu>
-      <span className="hidden text-xs text-muted-foreground sm:inline">HTTP Inspector</span><span className="ml-auto hidden items-center gap-1 text-xs text-muted-foreground sm:flex"><ShieldCheck className="size-3" />On this device</span><ThemePicker /></div></header>
+    <header className="border-b px-4 py-3 sm:px-6"><div className="mx-auto flex max-w-7xl min-w-0 items-center gap-2 text-xs text-muted-foreground">
+      <Link to="/" className="mr-2 flex items-center gap-2 text-base font-semibold text-foreground" aria-label="Pktivo home"><span className="size-6"><PktivoLogo /></span>pktivo<span className="text-primary">.</span></Link>
+      <HttpMenu onGuide={() => setTab('guide')} />
+      <span className="hidden sm:inline">HTTP Inspector</span><ChevronRight className="hidden size-3 sm:inline" /><span className="truncate font-medium text-foreground">{TAB_LABELS[tab]}</span>
+      <span className="ml-2 hidden items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] md:inline-flex"><ShieldCheck className="size-3" />On this device</span>
+    </div></header>
     <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="text-sm text-primary"><span className="inline-flex items-center gap-2"><Globe className="size-4" />Burp Suite exports, explained</span></div><h1 className="mt-2 text-2xl font-semibold sm:text-3xl">HTTP Inspector for Burp Suite</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">Read saved HTTP requests and responses, explore parameters, and review security clues. Start with plain-language explanations or switch to a focused expert view.</p>
-      <p className="mt-4 flex items-start gap-2 rounded-md border bg-muted/30 p-3 text-xs leading-5 text-muted-foreground"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" />Files stay in this tab’s memory, not uploaded or saved by Pktivo. Closing or leaving the page clears them. Clipboard copies and downloads are yours to protect.</p>
+      <div className="text-sm text-primary"><span className="inline-flex items-center gap-2"><Webhook className="size-4" />Burp Suite exports, explained</span></div><h1 className="mt-2 text-2xl font-semibold sm:text-3xl">HTTP Inspector for Burp Suite</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">Read saved HTTP requests and responses, explore parameters, and review security clues. Start with plain-language explanations or switch to a focused expert view.</p>
+      <div className="mt-4 flex flex-wrap items-center gap-2 rounded-md border bg-muted/40 px-3 py-2 text-xs text-muted-foreground"><ShieldCheck className="size-4 shrink-0 text-primary" /><p className="min-w-0 flex-1">Local, not uploaded. Exports stay in this tab’s memory and disappear when you close or leave it. Clipboard copies and downloads are yours to protect.</p><GitHubLink label="View code" iconSize={14} /></div>
       <div className="mt-5 flex flex-wrap items-center gap-2"><Button onClick={() => input.current?.click()} disabled={loading}><FileUp />{loading ? 'Reading…' : 'Open XML'}</Button><Button variant="outline" onClick={() => { generation.current++; setLoading(false); setEntries(parseBurpXml(demoHttpXml)); setName('Synthetic example'); setError(''); setSelected(1); setQuery(''); setMethod('all'); setStatus('all'); setFocusIds(null); setTab('traffic'); }}>Try example</Button><div className="ml-auto flex rounded-md border p-1" role="group" aria-label="Experience level"><Button size="sm" variant={beginner ? 'secondary' : 'ghost'} aria-pressed={beginner} onClick={() => setBeginner(true)}>Guided</Button><Button size="sm" variant={!beginner ? 'secondary' : 'ghost'} aria-pressed={!beginner} onClick={() => setBeginner(false)}>Expert</Button></div><input ref={input} type="file" accept=".xml,application/xml,text/xml" className="hidden" aria-label="Open Burp Suite XML export" onChange={e => { void open(e.target.files?.[0]); e.target.value = ''; }} /></div>
       {error && <p role="alert" data-private className="mt-3 break-words text-sm text-destructive">{error}</p>}
       <Tabs value={tab} onValueChange={setTab} className="mt-5"><TabsList className="flex h-auto flex-wrap justify-start"><TabsTrigger value="traffic"><List className="size-4" />Traffic</TabsTrigger><TabsTrigger value="hosts"><Globe className="size-4" />Hosts</TabsTrigger><TabsTrigger value="endpoints"><Route className="size-4" />Endpoints</TabsTrigger><TabsTrigger value="stats"><BarChart3 className="size-4" />Statistics</TabsTrigger><TabsTrigger value="hints"><TriangleAlert className="size-4" />Review hints</TabsTrigger><TabsTrigger value="compare"><GitCompare className="size-4" />Compare</TabsTrigger><TabsTrigger value="decoder"><Binary className="size-4" />Decoder</TabsTrigger><TabsTrigger value="reference"><Library className="size-4" />Reference</TabsTrigger><TabsTrigger value="guide"><BookOpen className="size-4" />Export guide</TabsTrigger></TabsList>
         <div data-private data-recording="off" className="ph-no-capture rr-block">
           {entries.length > 0 && !['guide', 'decoder', 'reference'].includes(tab) && <div className="mt-4 flex flex-wrap items-center gap-3 border-y py-3 text-xs"><span className="min-w-0 flex-1 break-all font-medium">{name}</span><span>{entries.length} requests</span><span>{hosts.length} hosts</span><Button variant="ghost" size="icon" title="Clear opened export" aria-label="Clear opened export" onClick={clear}><X /></Button></div>}
           <TabsContent value="traffic">
-            {!entries.length ? <section className="py-12 text-center"><div className="mx-auto flex max-w-sm items-center justify-center gap-6 text-primary"><Globe className="size-10" /><ArrowRight className="size-6" /><Code className="size-10" /></div><h2 className="mt-5 text-xl font-semibold">Open a saved HTTP conversation</h2><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">Choose a Burp Suite “Save items” XML export, or explore the synthetic example. Up to 20 MB and 10,000 items.</p><Button variant="link" className="mt-2" onClick={() => setTab('guide')}>How to export from Burp Suite<ArrowRight /></Button></section> : <>
+            {!entries.length ? <section className="py-12 text-center"><div className="mx-auto flex max-w-sm items-center justify-center gap-6 text-primary"><Webhook className="size-10" /><ArrowRight className="size-6" /><Code className="size-10" /></div><h2 className="mt-5 text-xl font-semibold">Open a saved HTTP conversation</h2><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">Choose a Burp Suite “Save items” XML export, or explore the synthetic example. Up to 20 MB and 10,000 items.</p><Button variant="link" className="mt-2" onClick={() => setTab('guide')}>How to export from Burp Suite<ArrowRight /></Button></section> : <>
               <div className="my-4 flex flex-wrap gap-2"><div className="relative min-w-0 flex-1 basis-56"><Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" /><Input className="pl-9" placeholder="Search host, path, status, comment…" aria-label="Search HTTP traffic" value={query} onChange={e => setQuery(e.target.value)} /></div><Choice label="HTTP method" value={method} onChange={setMethod} options={[[ 'all', 'All methods'], ...[...new Set(entries.map(e => e.method))].sort().map(m => [m, m] as [string, string])]} /><Choice label="Response status" value={status} onChange={setStatus} options={[[ 'all', 'All statuses'], ['2', '2xx · Success'], ['3', '3xx · Redirect'], ['4', '4xx · Client error'], ['5', '5xx · Server error'], ['missing', 'No response']]} /><Button variant="outline" size="icon" disabled={!filtered.length} title="Download filtered metadata CSV (may contain sensitive URLs)" aria-label="Download filtered metadata CSV" onClick={download}><Download /></Button></div>
               {focusIds && <div className="mb-3 flex items-center gap-2 text-xs">Review hint focus active<Button variant="ghost" size="sm" onClick={() => setFocusIds(null)}>Clear focus<X /></Button></div>}
               <p className="mb-2 text-xs text-muted-foreground">{filtered.length} of {entries.length} requests{filtered.length > 500 ? ' · First 500 displayed; narrow the search to see others.' : ''}</p>

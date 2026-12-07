@@ -1,6 +1,6 @@
 import { ThirdPartyNotice } from '@/components/third-party-notice';
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowRight, BookOpen, ClipboardCheck, FileSearch, GitCompare, Globe, GraduationCap, Layers, Lock, Network, Radar, ShieldCheck, Sparkles, Waypoints } from 'lucide-react';
+import { ArrowRight, BookOpen, ClipboardCheck, FileSearch, GitCompare, Globe, Webhook, GraduationCap, Layers, Lock, Network, Radar, ShieldCheck, Sparkles, Waypoints } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { Button } from '@/components/ui/button';
 import { PktivoLogo } from '@/components/pktivo-logo';
@@ -24,7 +24,7 @@ type Item = { to: '/packet-analyzer' | '/scan-map' | '/http-inspector' | '/learn
 const tools: Item[] = [
   { to: '/packet-analyzer', icon: Layers, title: 'Packet analyzer', text: 'A PCAP viewer and analyzer for Wireshark .pcap and .pcapng files. See every packet explained, flagged warnings, conversations, streams and statistics.', tag: 'Wireshark files' },
   { to: '/scan-map', icon: Radar, title: 'Scan Map', text: 'Open Nmap XML results as a network map with open ports and services. Compare scans and learn what each scan type does.', tag: 'Nmap files' },
-  { to: '/http-inspector', icon: Globe, title: 'HTTP Inspector', text: 'Read Burp Suite XML exports: inspect requests, responses, headers and parameters with guided explanations or an expert view.', tag: 'Burp Suite files' },
+  { to: '/http-inspector', icon: Webhook, title: 'HTTP Inspector', text: 'Read Burp Suite XML exports: inspect requests, responses, headers and parameters with guided explanations or an expert view.', tag: 'Burp Suite files' },
   { to: '/packet-analyzer', icon: GitCompare, title: 'Compare captures', text: 'Put two captures side by side to see what changed — inside the packet analyzer under "Compare captures".', tag: 'Two files' },
 ];
 const learning: Item[] = [
