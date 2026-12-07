@@ -5,7 +5,7 @@ import { filterHttpEntries, httpCsv, MAX_EXPORT_BYTES, observations, parseBurpXm
 describe('Private Burp HTTP item reader', () => {
   it('reads plain XML messages, parameters and status without executing HTML', () => {
     const items = parseBurpXml(demoHttpXml);
-    expect(items).toHaveLength(4);
+    expect(items).toHaveLength(7);
     expect(items[1]?.request.body).toBe('username=learner&password=example-only');
     expect(items[3]?.response.body).toContain('<html>');
     expect(items[0]?.host).toBe('shop.example.test');
@@ -21,9 +21,9 @@ describe('Private Burp HTTP item reader', () => {
     expect(() => parseBurpXml('<!DOCTYPE items [<!ENTITY x "payload">]><items/>')).toThrow('entities');
   });
   it('accepts a harmless Burp DOCTYPE', () => {
-    expect(parseBurpXml(demoHttpXml.replace('<items>', '<!DOCTYPE items><items>'))).toHaveLength(4);
+    expect(parseBurpXml(demoHttpXml.replace('<items>', '<!DOCTYPE items><items>'))).toHaveLength(7);
     const schema = '<!DOCTYPE items [<!ELEMENT items (item*)><!ELEMENT item ANY><!ATTLIST items burpVersion CDATA "">]>';
-    expect(parseBurpXml(demoHttpXml.replace('<items>', schema + '<items>'))).toHaveLength(4);
+    expect(parseBurpXml(demoHttpXml.replace('<items>', schema + '<items>'))).toHaveLength(7);
   });
   it('rejects empty, malformed and unsupported exports', () => {
     expect(() => parseBurpXml('<items/>')).toThrow('no HTTP items');

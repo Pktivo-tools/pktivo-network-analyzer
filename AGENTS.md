@@ -43,3 +43,4 @@ use the editor.
 - Compute comparison summaries from independent full captures and label observed timing pairs explicitly; comparison files stay in component memory and are cleared on pagehide.
 - Keep Nmap XML parsing, scan diffing and Nmap reference data in browser-safe `src/lib/scan` modules; scan files stay in tab memory and clear on pagehide like captures.
 - Keep HTTP export parsing and observations in browser-safe `src/lib/http-inspector` modules; reject external XML definitions, render saved messages only as text, and invalidate pending reads on pagehide or unmount so private exports never persist or trigger network requests.
+- Keep HTTP Inspector statistics, endpoint grouping, extra review hints, diffing and decoding in browser-safe `src/lib/http-inspector/analysis.ts`; decoder input is never stored so pasted tokens stay private.
