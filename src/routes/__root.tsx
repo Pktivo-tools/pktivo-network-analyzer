@@ -138,8 +138,6 @@ gtag("consent", "default", {
       { name: "description", content: "Pktivo offers private in-browser tools for Wireshark captures and Nmap scans, plus free networking and subnetting lessons." },
       { name: "author", content: "Pktivo" },
       { name: "google-site-verification", content: "Vx3GrQR5of_l680TLpYoClFk0AAb_h4--1_H-2kNvIM" },
-      { property: "og:title", content: "Pktivo — Private network tools and learning" },
-      { property: "og:description", content: "Pktivo offers private in-browser tools for Wireshark captures and Nmap scans, plus free networking and subnetting lessons." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

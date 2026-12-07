@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Pktivo architecture
+- Keep Open Graph titles and descriptions on public leaf routes only, so shared root metadata cannot introduce generic previews.
 - Persist only validated Learn completion IDs in device-local storage after hydration, independently of capture state, so learning works offline without storing packet data.
 - Keep capture analysis in browser-safe `src/lib/netlens` modules so saved captures remain local and work offline.
 - Keep appearance presets in global semantic CSS tokens and apply the validated saved theme after hydration; store only the appearance preference locally so themes survive reopening without storing capture data.
