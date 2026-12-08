@@ -24,7 +24,6 @@ type Item = { to: '/packet-analyzer' | '/scan-map' | '/http-inspector' | '/learn
 const tools: Item[] = [
   { to: '/packet-analyzer', icon: Layers, title: 'Packet analyzer', text: 'A PCAP viewer and analyzer for Wireshark .pcap and .pcapng files. See every packet explained, flagged warnings, conversations, streams and statistics.', tag: 'Wireshark files' },
   { to: '/scan-map', icon: Radar, title: 'Scan Map', text: 'Open Nmap XML results as a network map with open ports and services. Compare scans and learn what each scan type does.', tag: 'Nmap files' },
-  { to: '/http-inspector', icon: Webhook, title: 'HTTP Inspector', text: 'Read Burp Suite XML exports: inspect requests, responses, headers and parameters with guided explanations or an expert view.', tag: 'Burp Suite files' },
   { to: '/packet-analyzer', icon: GitCompare, title: 'Compare captures', text: 'Put two captures side by side to see what changed — inside the packet analyzer under "Compare captures".', tag: 'Two files' },
 ];
 const learning: Item[] = [
@@ -45,7 +44,22 @@ function Card({ item, big }: { item: Item; big?: boolean }) {
   </Link>;
 }
 
-function HomePage() {
+function FeaturedCard() {
+  return <Link to="/http-inspector" className="featured-card group mt-6">
+    <span className="featured-badge">NEW</span>
+    <div className="mt-3 flex items-start gap-4">
+      <span className="featured-icon"><Webhook /></span>
+      <div className="min-w-0">
+        <h3 className="text-xl font-semibold sm:text-2xl">HTTP Inspector</h3>
+        <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">Open a Burp Suite "Save items" XML export and read every request and response in plain language — guided explanations for newcomers, full detail for people who already work with HTTP.</p>
+        <span className="featured-chips"><span>Burp Suite files</span><span>Guided &amp; expert views</span><span>Endpoints, statistics, diffing, decoder</span><span>Nothing uploaded</span></span>
+      </div>
+    </div>
+    <span className="featured-cta">Open HTTP Inspector<ArrowRight className="size-4" /></span>
+  </Link>;
+}
+
+export function HomePage() {
   return <div className="min-h-screen bg-background text-foreground">
     <header className="border-b px-4 py-3 sm:px-8"><div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
       <Link to="/" className="flex items-center gap-2 font-semibold"><span className="size-6"><PktivoLogo /></span>pktivo<span className="text-primary">.</span></Link>
@@ -60,8 +74,9 @@ function HomePage() {
       </div></section>
 
       <section className="border-t px-4 py-14 sm:px-8"><div className="mx-auto max-w-6xl">
-        <h2 className="text-2xl font-semibold">Tools</h2><p className="mt-1 text-muted-foreground">Open a file you saved. Nothing gets uploaded.</p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{tools.map(t => <Card key={t.title} item={t} big />)}</div>
+        <h2 className="text-2xl font-semibold">Tools</h2><p className="mt-1 text-muted-foreground">Open a file you saved. Nothing gets uploaded. New here: HTTP Inspector for Burp Suite exports.</p>
+        <FeaturedCard />
+        <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{tools.map(t => <Card key={t.title} item={t} big />)}</div>
       </div></section>
 
       <section className="border-t bg-muted/30 px-4 py-14 sm:px-8"><div className="mx-auto max-w-6xl">

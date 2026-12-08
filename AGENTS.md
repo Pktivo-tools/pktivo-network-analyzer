@@ -34,6 +34,7 @@ use the editor.
 - Persist only validated Learn completion IDs in device-local storage after hydration, independently of capture state, so learning works offline without storing packet data.
 - Keep capture analysis in browser-safe `src/lib/netlens` modules so saved captures remain local and work offline.
 - Keep appearance presets in global semantic CSS tokens and apply the validated saved theme after hydration; store only the appearance preference locally so themes survive reopening without storing capture data.
+- Derive the homepage featured-tool gradients from the active theme's semantic tokens in `src/styles.css` instead of hardcoded colors, so the highlight stays readable in every appearance preset.
 - Keep warning detection as pure full-capture heuristics separate from display filters so beginner explanations remain consistent.
 - Capture files/results must stay in tab memory with no persistence or outbound reporting; clear on pagehide to prevent back/forward cache restoration and mark capture views/portals private for recorder defense in depth.
 - Keep Pktivo browser-only: Wireshark records traffic externally and the web workspace inspects saved files; no native capture bridge or desktop packaging is needed.

@@ -313,3 +313,84 @@ progress { accent-color: var(--primary); } progress::-webkit-progress-bar { back
 @media(max-width:760px) { .guide-section { padding: 8px 16px 28px; } .finding-item { padding: 16px; } .packet-journey { gap: 6px; } .packet-journey span { flex-direction: column; } .workspace-heading h1 { max-width: 100%; } .mobile-nav button[aria-current] { color: var(--primary); } }
 
 /* Desktop classic (Wireshark-style) workspace */
+
+/* Featured tool card on the homepage: gradient tints come from the active theme's own tokens. */
+:root {
+  --highlight-from: var(--primary);
+  --highlight-to: var(--ring);
+}
+[data-theme]:not([data-theme="light"]):not([data-theme="dark"]) {
+  --highlight-from: var(--theme-color);
+  --highlight-to: color-mix(in oklch, var(--theme-color) 45%, var(--chart-4));
+}
+.featured-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+  border-radius: calc(var(--radius) + 10px);
+  padding: 26px;
+  text-decoration: none;
+  background:
+    radial-gradient(130% 160% at 100% 0%, color-mix(in oklch, var(--highlight-to) 20%, transparent), transparent 58%),
+    linear-gradient(118deg, color-mix(in oklch, var(--highlight-from) 15%, var(--background)), color-mix(in oklch, var(--highlight-to) 9%, var(--background)) 55%, var(--background));
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--highlight-from) 34%, transparent);
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.featured-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity .3s ease;
+  background:
+    radial-gradient(48% 70% at 88% 12%, color-mix(in oklch, var(--highlight-to) 28%, transparent), transparent 70%),
+    linear-gradient(118deg, color-mix(in oklch, var(--highlight-from) 26%, var(--background)), color-mix(in oklch, var(--highlight-to) 16%, var(--background)));
+}
+.featured-card:hover, .featured-card:focus-visible { box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--highlight-from) 62%, transparent), 0 18px 42px -22px color-mix(in oklch, var(--highlight-from) 65%, transparent); transform: translateY(-2px); }
+.featured-card:hover::after, .featured-card:focus-visible::after { opacity: 1; }
+.featured-badge {
+  align-self: flex-start;
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  color: var(--primary-foreground);
+  background: linear-gradient(115deg, var(--highlight-from), var(--highlight-to));
+}
+.featured-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  color: var(--primary-foreground);
+  background: linear-gradient(135deg, var(--highlight-from), var(--highlight-to));
+  box-shadow: 0 12px 30px -14px color-mix(in oklch, var(--highlight-from) 75%, transparent);
+}
+.featured-icon svg { width: 26px; height: 26px; }
+.featured-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+}
+.featured-cta svg { transition: transform .2s ease; }
+.featured-card:hover .featured-cta svg, .featured-card:focus-visible .featured-cta svg { transform: translateX(4px); }
+.featured-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.featured-chips span {
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklch, var(--highlight-from) 30%, transparent);
+  background: color-mix(in oklch, var(--background) 72%, transparent);
+  padding: 3px 10px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+@media(max-width:760px) { .featured-card { padding: 20px; } }
