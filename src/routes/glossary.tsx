@@ -15,7 +15,7 @@ export const Route = createFileRoute('/glossary')({
     { name: 'description', content: 'Plain-language definitions and examples of Wireshark and networking terms, including packets, TCP, DNS, subnetting, capture filters and response times.' },
     { property: 'og:title', content: 'Wireshark and networking glossary — Pktivo' },
     { property: 'og:url', content: 'https://pktivo.com/glossary' },
-    { property: 'og:description', content: 'Understand packet captures and CCNA networking vocabulary with a searchable, beginner-friendly glossary.' },
+    { property: 'og:description', content: 'Look up Wireshark and networking terms in plain language, with examples of packets, TCP, DNS, subnet masks and capture filters.' },
     { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
   ] }),
   component: GlossaryPage,
