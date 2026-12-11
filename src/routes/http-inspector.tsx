@@ -1,6 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { HttpInspector } from '@/components/http-inspector';
 
+const HEADING = 'Pktivo HTTP Inspector for Burp Suite XML exports';
+const INTRO = 'Open a Burp Suite “Save items” XML export and read the saved HTTP requests and responses in your browser. Inspect headers, bodies, parameters and hosts, and review security clues with plain-language explanations.';
+
 export const Route = createFileRoute('/http-inspector')({
   staticData: { sitemap: true },
   head: () => ({ meta: [
@@ -12,5 +15,9 @@ export const Route = createFileRoute('/http-inspector')({
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
   ] }),
-  component: HttpInspector,
+  component: HttpInspectorPage,
 });
+
+export function HttpInspectorPage() {
+  return <HttpInspector heading={HEADING} intro={INTRO} />;
+}

@@ -91,7 +91,7 @@ function HttpMenu({ onGuide }: { onGuide: () => void }) {
   </DropdownMenu>;
 }
 
-export function HttpInspector() {
+export function HttpInspector({ heading, intro }: { heading: string; intro: string }) {
   const [entries, setEntries] = useState<HttpEntry[]>([]);
   const [name, setName] = useState('');
   const [error, setError] = useState('');
@@ -136,7 +136,7 @@ export function HttpInspector() {
       <span className="ml-2 hidden items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] md:inline-flex"><ShieldCheck className="size-3" />On this device</span>
     </div></header>
     <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-      <div className="text-sm text-primary"><span className="inline-flex items-center gap-2"><Webhook className="size-4" />Burp Suite exports, explained</span></div><h1 className="mt-2 text-2xl font-semibold sm:text-3xl">HTTP Inspector for Burp Suite</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">Read saved HTTP requests and responses, explore parameters, and review security clues. Plain-language explanations sit next to every detail.</p>
+      <div className="text-sm text-primary"><span className="inline-flex items-center gap-2"><Webhook className="size-4" />Burp Suite exports, explained</span></div><h1 className="mt-2 text-2xl font-semibold sm:text-3xl">{heading}</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">{intro}</p>
       <div className="mt-4 flex flex-wrap items-center gap-2 rounded-md border bg-muted/40 px-3 py-2 text-xs text-muted-foreground"><ShieldCheck className="size-4 shrink-0 text-primary" /><p className="min-w-0 flex-1">Local, not uploaded. Exports stay in this tab’s memory and disappear when you close or leave it. Clipboard copies and downloads are yours to protect.</p><GitHubLink label="View code" iconSize={14} /></div>
       <div className="mt-5 flex flex-wrap items-center gap-2"><Button onClick={() => input.current?.click()} disabled={loading}><FileUp />{loading ? 'Reading…' : 'Open XML'}</Button><Button variant="outline" onClick={() => { generation.current++; setLoading(false); setEntries(parseBurpXml(demoHttpXml)); setName('Synthetic example'); setError(''); setSelected(1); setQuery(''); setMethod('all'); setStatus('all'); setFocusIds(null); setTab('traffic'); }}>Try example</Button><input ref={input} type="file" accept=".xml,application/xml,text/xml" className="hidden" aria-label="Open Burp Suite XML export" onChange={e => { void open(e.target.files?.[0]); e.target.value = ''; }} /></div>
       {error && <p role="alert" data-private className="mt-3 break-words text-sm text-destructive">{error}</p>}
