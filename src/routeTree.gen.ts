@@ -20,6 +20,7 @@ import { Route as PcapFileAnalyzerOnlineRouteImport } from './routes/pcap-file-a
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ScanMapRouteImport } from './routes/scan-map'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as WiresharkDisplayFilterExamplesRouteImport } from './routes/wireshark-display-filter-examples'
 import { Route as LearnSubnettingRouteImport } from './routes/learn_/subnetting'
 import { Route as LearnTestRouteImport } from './routes/learn_/test'
 
@@ -79,6 +80,12 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WiresharkDisplayFilterExamplesRoute =
+  WiresharkDisplayFilterExamplesRouteImport.update({
+    id: '/wireshark-display-filter-examples',
+    path: '/wireshark-display-filter-examples',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LearnSubnettingRoute = LearnSubnettingRouteImport.update({
   id: '/learn_/subnetting',
   path: '/learn/subnetting',
@@ -102,6 +109,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/scan-map': typeof ScanMapRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/wireshark-display-filter-examples': typeof WiresharkDisplayFilterExamplesRoute
   '/learn/subnetting': typeof LearnSubnettingRoute
   '/learn/test': typeof LearnTestRoute
 }
@@ -117,6 +125,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/scan-map': typeof ScanMapRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/wireshark-display-filter-examples': typeof WiresharkDisplayFilterExamplesRoute
   '/learn/subnetting': typeof LearnSubnettingRoute
   '/learn/test': typeof LearnTestRoute
 }
@@ -133,6 +142,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/scan-map': typeof ScanMapRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/wireshark-display-filter-examples': typeof WiresharkDisplayFilterExamplesRoute
   '/learn_/subnetting': typeof LearnSubnettingRoute
   '/learn_/test': typeof LearnTestRoute
 }
@@ -150,6 +160,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/scan-map'
     | '/sitemap.xml'
+    | '/wireshark-display-filter-examples'
     | '/learn/subnetting'
     | '/learn/test'
   fileRoutesByTo: FileRoutesByTo
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/scan-map'
     | '/sitemap.xml'
+    | '/wireshark-display-filter-examples'
     | '/learn/subnetting'
     | '/learn/test'
   id:
@@ -180,6 +192,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/scan-map'
     | '/sitemap.xml'
+    | '/wireshark-display-filter-examples'
     | '/learn_/subnetting'
     | '/learn_/test'
   fileRoutesById: FileRoutesById
@@ -196,6 +209,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ScanMapRoute: typeof ScanMapRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  WiresharkDisplayFilterExamplesRoute: typeof WiresharkDisplayFilterExamplesRoute
   LearnSubnettingRoute: typeof LearnSubnettingRoute
   LearnTestRoute: typeof LearnTestRoute
 }
@@ -279,6 +293,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/wireshark-display-filter-examples': {
+      id: '/wireshark-display-filter-examples'
+      path: '/wireshark-display-filter-examples'
+      fullPath: '/wireshark-display-filter-examples'
+      preLoaderRoute: typeof WiresharkDisplayFilterExamplesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn_/subnetting': {
       id: '/learn_/subnetting'
       path: '/learn/subnetting'
@@ -308,6 +329,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ScanMapRoute: ScanMapRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  WiresharkDisplayFilterExamplesRoute: WiresharkDisplayFilterExamplesRoute,
   LearnSubnettingRoute: LearnSubnettingRoute,
   LearnTestRoute: LearnTestRoute,
 }
